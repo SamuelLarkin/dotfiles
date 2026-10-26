@@ -1,0 +1,7 @@
+git:
+  # If you want to keep the built-in diff as a fallback you can cycle to with |, add an empty entry
+  diffRenderers:
+    - type: extDiff
+      command: difft --color=always --context={{diffContext}}
+    - type: rawGit
+      name: default
