@@ -93,7 +93,7 @@ alias watch='watch --differences'
 alias wc='wc --lines'
 alias wdiff="wdiff --avoid-wraps  --start-delete=$'\033[30;41m'  --end-delete=$'\033[0m'  --start-insert=$'\033[30;42m'  --end-insert=$'\033[0m'"
 alias xargs='xargs --no-run-if-empty'
-alias xquery1='~/mybin/xidel --output-format=xml --xquery'
+alias xquery1='xidel --output-format=xml --xquery'
 alias xquery='java -cp ${SAXON_HOME}/saxon9.jar net.sf.saxon.Query'
 alias zcat='zcat --force'
 
@@ -206,11 +206,9 @@ function fixAgent {
 
 
 function get_character_set {
-   zcat --force $1 | grep --color=never --only-matching . | get_voc -s
-}
-
-
-
+   zcat --force $1 \
+   | grep --color=never --only-matching . \
+   | get_voc -s
 }
 
 
@@ -375,7 +373,10 @@ function wc_stats {
    # [Bash shadow a command - function with same name as command](https://unix.stackexchange.com/a/454554)
    # You need command to reference the underlying builtin if you create a
    # function with the same name
-   command wc_stats $@ | tac | expand-auto.pl -skip 3 | tac
+   command wc_stats $@ \
+   | tac \
+   | expand-auto.pl -skip 3 \
+   | tac
 }
 
 
