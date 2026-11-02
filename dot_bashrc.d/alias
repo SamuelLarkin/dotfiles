@@ -56,7 +56,6 @@ function taski {
 
 [[ -x /usr/bin/time ]] && alias time="/usr/bin/time"
 
-#alias rf="readlink --canonicalize"
 #alias tmux="LD_LIBRARY_PATH=~/lib:$LD_LIBRARY_PATH tmux"
 # If we ever get color problems agin.
 # The really solution is to change TERM in putty.
@@ -70,7 +69,6 @@ alias du="du --human-readable"
 alias egrep="LC_ALL=C egrep --colour"
 alias fixTerminal='stty rows 45 columns 190'
 alias g='glow README.md'
-alias gitk='gitk --all'
 alias gpustat='gpustat --show-cmd --show-user --show-pid'
 alias grep="grep --colour"
 alias htop='htop --user=$(whoami)'
@@ -84,9 +82,6 @@ alias lsd='lsd --long'
 alias makeComparable='sed "s/Files \(.*\) and \(.*\) differ/diff --side-by-side \1 \2 | less /"'
 alias parallel='parallel --progress  --eta'
 alias parallel_per_line="\parallel --spreadstdin --recend='\n' --keep-order"
-alias prettyjson="perl -e '\$/=undef; \$a=<STDIN>; use JSON; print JSON->new->pretty->utf8->encode(decode_json(\$a));'"
-alias qstatl='qstattree larkins | less'
-alias qstatw='qstatdir | egrep home | sort | uniq --count'  # By listing where my jobs are running, it's easier to figure out what projects I'm working on.
 alias rsync='time rsync --progress --exclude=.\*.swp --stats'
 alias ssh="ssh -A -X"
 alias sshFix="source ~/.ssh/fixSSH"
