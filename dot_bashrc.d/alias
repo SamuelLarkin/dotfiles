@@ -345,22 +345,6 @@ function vimparhead {
 
 
 
-# for .gc.ca compare french vs english and align the documents.
-alias viewdiffpa='vim -d -R +"set diffexpr=DiffPa()"'
-
-# for .gc.ca compare to alignments.
-#function vimdiffal {
-#   AL_DIFF=${AL_DIFF:-"al-diff.py -v -m '<PORTAGE_DOCUMENT_END>'"} AL1=$3 AL2=$4 vim -d -R +"set diffexpr=DiffAligment()" +"set diffopt=filler,context:0" $1 $2
-#}
-
-
-
-function viewdiffpa2 {
-   vim -d -R +"set diffexpr=DiffPa2()" +"set diffopt=filler,context:1" $@
-}
-
-
-
 function vimD {
    vim +":VCSVimDiff $2" $1
 }
