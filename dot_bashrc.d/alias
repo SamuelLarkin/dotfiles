@@ -216,43 +216,6 @@ function get_character_set {
 
 
 
-########################################
-# MAKE
-#alias make='MAKE'
-alias make0="clear && \make -j 5 CF+=\'-g -DNO_EDUMP -ggdb -O0\'"
-#alias make="clear && make -j 5 CF+=-ggdb"
-#alias makeProfiler="clear && make -j 5 CF+=-ggdb EXTRA_LIBS=-lprofiler MODULE_LF=-L$GOOGLE_PROFILER/lib"
-alias makeProfiler="clear && make -j 5 CF+=-ggdb EXTRA_LIBS=-lprofiler"
-alias pmake="psub -4 make -j 10 CF+=-g"
-# Not complete but show how we could use graphviz to visualize make's dependencies.
-alias make2graphviz="\make -Bn -prd | egrep '^[^ ]+:' | perl -ple 's/[\.\\\\\/\+-]/_/g; s/([^ ]+):([^\|]*)(\|.*)?/{ \$2 } -> \$1;/' | egrep --invert-match '%|{ *}'"
-
-
-
-#function makevalidate {
-#   make "$@" -n SHELL=bash | less
-#}
-
-
-
-#alias makefast0='makefast CF+=-O0'
-#function makefast {
-#   clear; ssh ${COMPILE_NODE_SSH:-blz108} ". /home/portage/SETUP.bash; . ~/.alias; export MAKE_CF_PARAMS=\"$MAKE_CF_PARAMS\"; make -C $(pwd) $@"
-#}
-
-
-
-# Evan's makeg function, with some tweaks.
-MAKEG_CPUS=$(($(grep processor /proc/cpuinfo | wc --lines) + 2))
-function MAKE {
-   set -o pipefail
-   echo cmake ${MAKE_CF_PARAMS:-CF+='-g -DNO_EDUMP -ggdb'} -j $MAKEG_CPUS $@
-   clear;
-   cmake ${MAKE_CF_PARAMS:-CF+='-g -DNO_EDUMP -ggdb'} -j $MAKEG_CPUS $@ \
-   | tee >(perl -ne 'push @errors, $_ if /\*\*\*/; END{ print("Error summary:\n", @errors, "\x1b[00m") if (@errors) }')
-   local rc=$?
-   usleep 10000
-   return $rc
 }
 
 
