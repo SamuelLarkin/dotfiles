@@ -2,14 +2,14 @@
   "name": "my-snippets",
   "contributions": {
     "snippets": {
-      "python": [
-        "python.json"
-      ],
       "jq": [
         "jq.json"
       ],
-      "mlr": [
+      "miller": [
         "miller.json"
+      ],
+      "python": [
+        "python.json"
       ]
     }
   }
