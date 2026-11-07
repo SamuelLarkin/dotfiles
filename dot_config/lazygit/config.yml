@@ -1,7 +1,13 @@
+# [Custom Diff Renderers](https://github.com/jesseduffield/lazygit/blob/master/docs/Custom_DiffRenderers.md)
 git:
   # If you want to keep the built-in diff as a fallback you can cycle to with |, add an empty entry
   diffRenderers:
     - type: extDiff
-      command: difft --color=always --context={{diffContext}}
+      #command: difft --color=always --context={{diffContext}} --display=side-by-side --width=120
+      command: difft --color=always --context={{diffContext}} --display=side-by-side-show-both --width=120
+    - command: delta --{{colorScheme}} --paging=never
     - type: rawGit
+      args: [--color-words]
+      name: color-words
+    - type: rawGit # git's default diff
       name: default
