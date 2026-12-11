@@ -1,1 +1,2 @@
 *.ipynb  filter=clean_ipynb
+*.ipynb  diff=ipynb

@@ -207,6 +207,9 @@
 [diff]
    colorMoved = true
 
+[diff "ipynb"]
+	textconv = jq -S 'del(.metadata, .cells[].metadata, .cells[].attachments, .cells[].outputs, .cells[].execution_count)'
+
 [fetch]
    # Before fetching, remove any remote-tracking references that no longer
    # exist on the remote. Tags are not subject to pruning if they are fetched
