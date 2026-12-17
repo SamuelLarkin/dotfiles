@@ -74,6 +74,7 @@ alias gpustat='gpustat --show-cmd --show-user --show-pid'
 alias grep="grep --colour"
 alias htop='htop --user=$(whoami)'
 alias iconvuu="iconv --from-code=utf-8 --to-code=utf-8 --unicode-subst='[[[Ux%x]]]' --byte-subst='[[[%x]]]'"
+alias jless='jless --mode=line'
 alias jobs='jobs -l'
 alias kwanalyze='kwcheck run -y -l -F detailed'
 alias ll='ls -l'
