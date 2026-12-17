@@ -1,6 +1,7 @@
 #.alias
 
 # Slurm
+alias seff='uvx --from "git+https://github.com/alissonchaves/seff.git" seff'
 #alias squeue='squeue --format="%.8i %.9P %.40j %.8u %.2t %.10M %.6D %R"'
 alias squeue='squeue --sort=ti --format="%.8i %30j %.8u %.2t %.10M %.6D %20R %19V %k"'
 alias squeueme='squeue --user $USER'
